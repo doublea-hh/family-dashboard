@@ -1,0 +1,31 @@
+.cal-nav { display: flex; gap: 4px; }
+.cal-nav button {
+  width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: var(--ivory);
+  color: var(--berry); font-size: 16px; line-height: 1; display: grid; place-items: center;
+}
+.cal-nav button:hover { background: var(--powder); }
+.cal-d.closed { background: var(--rose); color: var(--berry); font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--berry); }
+.cal-d.closed.today { background: var(--berry); color: var(--ivory); }
+.cal-legend { margin: 6px 0 0; font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+.sw.closed { background: var(--rose); box-shadow: inset 0 0 0 1.5px var(--berry); }
+.sw.due { width: 5px; height: 5px; border-radius: 50%; background: var(--berry); }
+.lg { display: inline-flex; align-items: center; gap: 5px; margin-right: 10px; white-space: nowrap; }
+.cal-next { margin: 8px 0 0; font-size: 13px; color: var(--ink); }
+.closures { list-style: none; margin: 0 0 10px; padding: 0; }
+.closures li {
+  display: grid; grid-template-columns: 104px 1fr auto; gap: 10px; align-items: center;
+  padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px;
+}
+.closures li:first-child { border-top: 0; }
+.cl-date { font-weight: 600; color: var(--berry); }
+.cl-when { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.closures li.soon .cl-when { color: var(--berry); font-weight: 700; }
+.closures li.past { opacity: 0.45; }
+.closures li.past .cl-date { text-decoration: line-through; }
+.scroll-box { max-height: 520px; overflow-y: auto; margin-right: -12px; padding-right: 12px; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--mist) transparent; }
+.scroll-box.short { max-height: 300px; }
+.scroll-box::-webkit-scrollbar { width: 6px; }
+.scroll-box::-webkit-scrollbar-thumb { background: var(--mist); border-radius: 3px; }
+.scroll-card .scroll-box { mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent); padding-bottom: 16px; }
+.scroll-card .hint { margin-top: 10px; }
